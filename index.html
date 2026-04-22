@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genetics Detective: Disorder Files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="start-screen" class="overlay-screen">
+    <div class="overlay-card">
+      <p class="eyebrow">BIO250 Project Demo</p>
+      <h1>Genetics Detective: Disorder Files</h1>
+      <p class="lede">
+        Solve genetics case files one screen at a time. The early cases are easier, and the later
+        ones add more complex pedigrees and mutation patterns.
+      </p>
+      <div class="feature-grid">
+        <div class="mini-card">
+          <h3>Easy Cases</h3>
+          <p>The first few cases focus on simpler inheritance and mutation clues.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Harder Cases</h3>
+          <p>Later cases add dominant patterns, repeat expansions, and more complex pedigrees.</p>
+        </div>
+      </div>
+      <div class="action-row">
+        <button id="start-button" class="primary-button" type="button">Start Investigation</button>
+        <button id="sound-button" class="secondary-button" type="button">Sound: On</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="win-screen" class="overlay-screen hidden">
+    <div class="overlay-card">
+      <p class="eyebrow">Archive Complete</p>
+      <h2>All Cases Solved</h2>
+      <p id="win-message" class="lede"></p>
+      <div class="feature-grid">
+        <div class="mini-card">
+          <h3>Total Score</h3>
+          <p id="final-score"></p>
+        </div>
+        <div class="mini-card">
+          <h3>Cases Completed</h3>
+          <p id="final-complete"></p>
+        </div>
+      </div>
+      <div class="action-row">
+        <button id="play-again-button" class="primary-button" type="button">Play Again</button>
+        <button id="close-win-button" class="secondary-button" type="button">Keep Reviewing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Interactive Genetics Game</p>
+        <h2 id="case-title">Case 1</h2>
+        <p id="case-subtitle" class="lede compact"></p>
+      </div>
+      <div class="stats-box">
+        <p>Score: <strong id="score">0</strong></p>
+        <p>Completed: <strong id="completed-count">0</strong>/<span id="case-count">0</span></p>
+        <p>Screen: <strong id="screen-label">1/5</strong></p>
+      </div>
+    </header>
+
+    <section class="progress-panel">
+      <div class="badge-row">
+        <span id="generation-badge" class="badge"></span>
+        <span id="difficulty-badge" class="badge"></span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Overall progress</span>
+          <span id="progress-text">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="case-tabs" class="case-tabs"></div>
+    </section>
+
+    <main class="screen-shell">
+      <section class="screen-card">
+        <div class="screen-head">
+          <p id="screen-kicker" class="eyebrow">Feature 1</p>
+          <h2 id="screen-title">Case Introduction</h2>
+        </div>
+
+        <div id="screen-content" class="screen-content"></div>
+
+        <div id="answer-area" class="answer-area"></div>
+
+        <div id="feedback-box" class="feedback hidden"></div>
+
+        <div class="nav-row">
+          <button id="restart-button" class="secondary-button" type="button">Restart Game</button>
+          <div class="nav-actions">
+            <button id="back-button" class="secondary-button" type="button">Back</button>
+            <button id="next-button" class="primary-button" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
